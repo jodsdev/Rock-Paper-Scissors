@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+/* =========================
+   BASE
+========================= */
+body {
+    font-family: Arial, sans-serif;
+    background: #dcdcdc;
+
+    height: 100vh;              /* ✅ full screen height */
+    display: flex;
+    justify-content: center;    /* ✅ horizontal center */
+    align-items: center;        /* ✅ vertical center */
+}
+
+/* =========================
+   CONTAINER
+========================= */
+#container {
+    width: 600px;
+    margin: 50px auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* ✅ IMPORTANT CHANGE */
+    gap: 20px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.list-container {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    width: 100%;        /* ✅ force full width */
+    max-width: 600px;   /* ✅ lock size */
+    align-self: stretch;/* ✅ prevent shrinking */
+
+    display: grid;
+    grid-template-rows: auto auto auto;
+
+    background: #f5f5f5;
+    border: 2px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* =========================
+   RESULT CONTROL
+========================= */
+.results .list-container {
+    display: none;
+}
+
+.results .list-container:last-of-type {
+    display: grid; /* ✅ keep SAME layout */
+}
+
+/* ✅ HIDE PLACEHOLDER AFTER CLICK */
+.results:has(.list-container) ~ .placeholder {
+    display: none;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+.list-container li {
+    margin: 0;
+}
+
+/* HEADER */
+.list-container li:nth-child(1) {
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 12px;
+    background: #e2e2e2;
+    border-bottom: 2px solid #333;
+}
+
+/* RESULT TEXT */
+.list-container li:nth-child(2) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+
+    border-bottom: 2px solid #333;
+}
+
+/* SCORE */
+.list-container li:nth-child(3) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.list-container li:nth-child(3) span {
+    padding: 14px 0;
+    text-align: center;
+}
+
+.list-container li:nth-child(3) span:first-child {
+    border-right: 1px solid #333;
+}
+
+/* =========================
+   RESULT COLORS
+========================= */
+.win li:nth-child(2) {
+    background: #d4edda;
+}
+
+.lose li:nth-child(2) {
+    background: #f8d7da;
+}
+
+.draw li:nth-child(2) {
+    background: #fff3cd;
+}
+
+/* =========================
+   PLACEHOLDER
+========================= */
+.placeholder li {
+    color: #999;
+}
+
+.placeholder li:nth-child(2) {
+    background: #fafafa;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.buttons li {
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    padding: 10px 22px;
+    margin: 6px;
+    border: none;
+    border-radius: 8px;
+    background: #444;
+    color: white;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="container">
+
+    <!-- ✅ RESULTS (NOW ACTS AS SLOT) -->
+    <ul class="results">
+
+        <!-- ✅ Placeholder INSIDE results -->
+        <ul class="list-container placeholder">
+            <li>Round</li>
+            <li>Waiting for your move...</li>
+            <li>
+                <span>Human: 0</span>
+                <span>Computer: 0</span>
+            </li>
+        </ul>
+
+    </ul>
+
+    <!-- ✅ Buttons -->
+    <ul class="buttons">
+        <li>
+            <button id="Rock">Rock</button>
+            <button id="Paper">Paper</button>
+            <button id="Scissor">Scissor</button>
+        </li>
+    </ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
